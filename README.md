@@ -8,7 +8,6 @@ Minimalist `#1e1e1e` monochrome gray & off-white **Hyprland 0.57+ (Lua)** deskto
 | :--- | :--- | :--- |
 | Compositor | Hyprland 0.57+ (Lua) | `config/hypr/hyprland.lua` |
 | Status Bar & Overlays | Quickshell 0.3.2 (QML) | `config/quickshell/` |
-| Shell Prompt | Starship | `config/starship.toml` |
 | Wallpaper | Hyprpaper 0.8+ | `config/hypr/hyprpaper.conf` |
 | Lock / Idle | Hyprlock & Hypridle | `config/hypr/hyprlock.conf`, `hypridle.conf` |
 | Notifications | Mako | `config/mako/config` |
@@ -20,7 +19,7 @@ Minimalist `#1e1e1e` monochrome gray & off-white **Hyprland 0.57+ (Lua)** deskto
 
 - **Native Hyprland 0.57 Lua config** with NVIDIA Wayland env vars, smooth spring/slide animations, sharp `0px` window corners, off-white `#e4e4e7` active borders, `us,ara` (`Alt+Shift`) keyboard switching, and auto-floating Picture-in-Picture.
 - **Custom Quickshell shell** — top bar with native system tray & live `US`/`AR` IPC layout indicator, Spotlight-style app launcher (`Super + Space` with fuzzy apps, `=math`, `>run`), native Power Menu (`Super + Esc` / `⏻`), monochrome Volume OSD, and click-to-open Calendar & live CPU/RAM/RTX 3060 System popouts.
-- **Minimal monochrome Starship prompt & Fastfetch card** (`coffee.txt`) matching the `#161616` / `#1e1e1e` palette.
+- **Custom monochrome Fastfetch card** (`coffee.txt`) matching the `#161616` / `#1e1e1e` palette.
 - **GNOME / i3 safe:** Hyprland user services include `ConditionEnvironment=XDG_CURRENT_DESKTOP=Hyprland` drop-ins so they don't launch in other desktop sessions.
 
 ## Keybindings

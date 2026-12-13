@@ -38,7 +38,6 @@ done
 
 link_path "$DOT/config/gtk-3.0/settings.ini" "$HOME/.config/gtk-3.0/settings.ini"
 link_path "$DOT/config/gtk-4.0/settings.ini" "$HOME/.config/gtk-4.0/settings.ini"
-link_path "$DOT/config/starship.toml" "$HOME/.config/starship.toml"
 
 echo "==> Linking systemd user units..."
 link_path "$DOT/config/systemd/user/quickshell.service" "$HOME/.config/systemd/user/quickshell.service"
