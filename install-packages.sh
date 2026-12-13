@@ -37,11 +37,13 @@ echo "==> Applying grey folders to Papirus-Dark..."
 curl -fsSL "https://raw.githubusercontent.com/PapirusDevelopmentTeam/papirus-folders/master/papirus-folders" | sudo sh -s -- -C grey --theme Papirus-Dark || true
 
 echo "==> Installing Bibata-Modern-Classic cursor into ~/.local/share/icons..."
-mkdir -p "$HOME/.local/share/icons"
+mkdir -p "$HOME/.local/share/icons" "$HOME/.icons/default"
 tmpb="$(mktemp -d)"
 curl -fL "https://github.com/ful1e5/Bibata_Cursor/releases/download/v2.0.7/Bibata-Modern-Classic.tar.xz" -o "$tmpb/bibata.tar.xz"
 tar -xf "$tmpb/bibata.tar.xz" -C "$HOME/.local/share/icons/"
 rm -rf "$tmpb"
+ln -sfn "$HOME/.local/share/icons/Bibata-Modern-Classic" "$HOME/.icons/Bibata-Modern-Classic"
+printf '[Icon Theme]\nName=Default\nComment=Default Cursor Theme\nInherits=Bibata-Modern-Classic\n' > "$HOME/.icons/default/index.theme"
 
 echo "==> Installing Quickshell 0.3.2 AppImage into ~/.local/bin..."
 mkdir -p "$HOME/.local/bin"

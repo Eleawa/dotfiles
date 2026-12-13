@@ -8,6 +8,8 @@ ConditionEnvironment=XDG_CURRENT_DESKTOP=Hyprland
 Type=simple
 Environment=QS_NO_RELOAD_POPUP=1
 Environment=QS_ICON_THEME=Papirus-Dark
+Environment=XCURSOR_THEME=Bibata-Modern-Classic
+Environment=XCURSOR_SIZE=24
 ExecStart=%h/.local/bin/quickshell
 Restart=on-failure
 RestartSec=2
