@@ -208,6 +208,26 @@ ShellRoot {
                 return false
             }
 
+            // Always show workspaces 1-5, plus any active or occupied workspace >= 6
+            readonly property var visibleWorkspaces: {
+                const ids = [1, 2, 3, 4, 5]
+                const seen = { 1: true, 2: true, 3: true, 4: true, 5: true }
+                const list = Hyprland.workspaces.values
+                for (let i = 0; i < list.length; i++) {
+                    const id = list[i].id
+                    if (id > 0 && !seen[id]) {
+                        seen[id] = true
+                        ids.push(id)
+                    }
+                }
+                const focusedId = Hyprland.focusedWorkspace?.id || 0
+                if (focusedId > 0 && !seen[focusedId]) {
+                    ids.push(focusedId)
+                }
+                ids.sort((a, b) => a - b)
+                return ids
+            }
+
             // Bottom hairline divider
             Rectangle {
                 anchors.left: parent.left
@@ -225,21 +245,21 @@ ShellRoot {
                 spacing: 2
 
                 Repeater {
-                    model: 5
+                    model: bar.visibleWorkspaces
 
                     Item {
                         id: wsItem
-                        required property int index
-                        readonly property int wsId: index + 1
+                        required property int modelData
+                        readonly property int wsId: modelData
                         readonly property bool isActive: Hyprland.focusedWorkspace?.id === wsId
                         readonly property bool isOccupied: bar.hasWorkspace(wsId)
 
-                        implicitWidth: 22
+                        implicitWidth: Math.max(22, wsLabel.implicitWidth + 10)
                         implicitHeight: Theme.barHeight
 
                         Rectangle {
                             anchors.centerIn: parent
-                            width: 19
+                            width: Math.max(19, wsLabel.implicitWidth + 8)
                             height: 19
                             radius: 4
                             color: wsItem.isActive
@@ -249,6 +269,7 @@ ShellRoot {
                             Behavior on color { ColorAnimation { duration: 120 } }
 
                             Text {
+                                id: wsLabel
                                 anchors.centerIn: parent
                                 text: wsItem.wsId.toString()
                                 font.family: Theme.fontFamily
