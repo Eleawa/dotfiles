@@ -9,7 +9,9 @@ Type=simple
 Environment=QS_NO_RELOAD_POPUP=1
 Environment=QS_ICON_THEME=Papirus-Dark
 Environment=XCURSOR_THEME=Bibata-Modern-Classic
-Environment=XCURSOR_SIZE=24
+Environment=XCURSOR_SIZE=20
+Environment=HYPRCURSOR_THEME=Bibata-Modern-Classic
+Environment=HYPRCURSOR_SIZE=20
 ExecStart=%h/.local/bin/quickshell
 Restart=on-failure
 RestartSec=2
