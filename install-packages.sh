@@ -36,11 +36,15 @@ sudo apt-get install -y \
 echo "==> Applying grey folders to Papirus-Dark..."
 curl -fsSL "https://raw.githubusercontent.com/PapirusDevelopmentTeam/papirus-folders/master/papirus-folders" | sudo sh -s -- -C grey --theme Papirus-Dark || true
 
-echo "==> Installing Bibata-Modern-Classic cursor into ~/.local/share/icons..."
+echo "==> Installing Bibata-Modern-Classic (XCursor + native Hyprcursor) into ~/.local/share/icons..."
 mkdir -p "$HOME/.local/share/icons" "$HOME/.icons/default"
 tmpb="$(mktemp -d)"
 curl -fL "https://github.com/ful1e5/Bibata_Cursor/releases/download/v2.0.7/Bibata-Modern-Classic.tar.xz" -o "$tmpb/bibata.tar.xz"
 tar -xf "$tmpb/bibata.tar.xz" -C "$HOME/.local/share/icons/"
+curl -fL "https://github.com/rtgiskard/bibata_cursor/releases/download/v1.1.0/Bibata-Modern-Classic.hypr.tar.zst" -o "$tmpb/bibata.hypr.tar.zst"
+tar --zstd -xf "$tmpb/bibata.hypr.tar.zst" -C "$tmpb"
+cp "$tmpb/Bibata-Modern-Classic/manifest.hl" "$HOME/.local/share/icons/Bibata-Modern-Classic/"
+cp -r "$tmpb/Bibata-Modern-Classic/hyprcursors" "$HOME/.local/share/icons/Bibata-Modern-Classic/"
 rm -rf "$tmpb"
 ln -sfn "$HOME/.local/share/icons/Bibata-Modern-Classic" "$HOME/.icons/Bibata-Modern-Classic"
 printf '[Icon Theme]\nName=Default\nComment=Default Cursor Theme\nInherits=Bibata-Modern-Classic\n' > "$HOME/.icons/default/index.theme"
