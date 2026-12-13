@@ -2,9 +2,9 @@ pragma Singleton
 import QtQuick
 
 QtObject {
-    // Palette — Solid Ghostty Gray (#1e1e1e) + Off-White Monochrome
-    readonly property color bg:       "#1e1e1e"
-    readonly property color border:   "#2e2e2e"
+    // Palette — Deep Matte Gray (#161616) + Off-White Monochrome
+    readonly property color bg:       "#161616"
+    readonly property color border:   "#262626"
     readonly property color fg:       "#d4d4d4"
     readonly property color fgBright: "#ffffff"
     readonly property color muted:    "#737373"

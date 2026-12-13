@@ -79,11 +79,11 @@ hl.config({
     general = {
         gaps_in     = 5,
         gaps_out    = 10,
-        border_size = 2,
+        border_size = 1,
 
         col = {
-            active_border   = "rgba(e4e4e7dd)",
-            inactive_border = "rgba(3a3a3aaa)",
+            active_border   = "rgba(e4e4e799)",
+            inactive_border = "rgba(ffffff24)",
         },
 
         resize_on_border = false,

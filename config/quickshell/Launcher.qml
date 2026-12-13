@@ -193,10 +193,10 @@ Scope {
             anchors.horizontalCenter: parent.horizontalCenter
             y: Math.round(parent.height * 0.22)
             width: 580
-            height: 430
+            height: 428
             color: Theme.bg
-            border.width: 2
-            border.color: Theme.accent
+            border.width: 1
+            border.color: "#99e4e4e7"
 
             // Eat clicks inside the card so backdrop doesn't close it
             MouseArea {
@@ -205,7 +205,7 @@ Scope {
 
             ColumnLayout {
                 anchors.fill: parent
-                anchors.margins: 2
+                anchors.margins: 1
                 spacing: 0
 
                 // ── SEARCH BAR ──────────────────────────────────────────────
@@ -392,8 +392,8 @@ Scope {
                                 anchors.leftMargin: 8
                                 anchors.rightMargin: 8
                                 color: rowItem.isSelected
-                                    ? "#2d2d2d"
-                                    : (rowMouse.containsMouse ? "#252525" : "transparent")
+                                    ? "#242424"
+                                    : (rowMouse.containsMouse ? "#1d1d1d" : "transparent")
 
                                 // Crisp left selection indicator bar
                                 Rectangle {
@@ -488,7 +488,7 @@ Scope {
                 Rectangle {
                     Layout.fillWidth: true
                     Layout.preferredHeight: 28
-                    color: "#181818"
+                    color: "#111111"
 
                     Rectangle {
                         anchors.left: parent.left
