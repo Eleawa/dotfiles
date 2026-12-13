@@ -49,6 +49,14 @@ rm -rf "$tmpb"
 ln -sfn "$HOME/.local/share/icons/Bibata-Modern-Classic" "$HOME/.icons/Bibata-Modern-Classic"
 printf '[Icon Theme]\nName=Default\nComment=Default Cursor Theme\nInherits=Bibata-Modern-Classic\n' > "$HOME/.icons/default/index.theme"
 
+echo "==> Installing Maple Mono NF v7.9 font into ~/.local/share/fonts..."
+mkdir -p "$HOME/.local/share/fonts/MapleMono-NF"
+tmpm="$(mktemp -d)"
+curl -fL "https://github.com/subframe7536/maple-font/releases/download/v7.9/MapleMono-NF.zip" -o "$tmpm/maple.zip"
+unzip -qo "$tmpm/maple.zip" -d "$HOME/.local/share/fonts/MapleMono-NF"
+rm -rf "$tmpm"
+fc-cache -f "$HOME/.local/share/fonts"
+
 echo "==> Installing Quickshell 0.3.2 AppImage into ~/.local/bin..."
 mkdir -p "$HOME/.local/bin"
 curl -fL "https://github.com/pkgforge-dev/Quickshell-AppImage/releases/download/0.3.2-1%402026-12-02_1796197413/quickshell-0.3.2-1-anylinux-x86_64.AppImage" \
