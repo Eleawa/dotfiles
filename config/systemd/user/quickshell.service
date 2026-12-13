@@ -1,0 +1,16 @@
+[Unit]
+Description=Quickshell Wayland Bar
+PartOf=graphical-session.target
+After=graphical-session.target
+ConditionEnvironment=XDG_CURRENT_DESKTOP=Hyprland
+
+[Service]
+Type=simple
+Environment=QS_NO_RELOAD_POPUP=1
+Environment=QS_ICON_THEME=Yaru-dark
+ExecStart=%h/.local/bin/quickshell
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=graphical-session.target

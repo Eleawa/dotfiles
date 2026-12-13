@@ -1,0 +1,93 @@
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+  "logo": {
+    "type": "file",
+    "source": "~/.config/fastfetch/coffee.txt",
+    "color": {
+      "1": "38;2;115;115;115",
+      "2": "38;2;228;228;231"
+    },
+    "padding": {
+      "top": 2,
+      "left": 2,
+      "right": 4
+    }
+  },
+  "display": {
+    "separator": "  ",
+    "color": {
+      "keys": "38;2;161;161;170",
+      "title": "38;2;244;244;245",
+      "output": "38;2;228;228;231"
+    }
+  },
+  "modules": [
+    {
+      "type": "custom",
+      "format": "{#38;2;82;82;91}┌─ {#1;38;2;244;244;245}espresso{#0;38;2;115;115;115}@{#1;38;2;228;228;231}coffee-machine {#0;38;2;82;82;91}───────────────────────"
+    },
+    {
+      "type": "os",
+      "key": "{#38;2;82;82;91}│{#} {#38;2;228;228;231}{#38;2;161;161;170} OS    ",
+      "format": "{pretty-name}"
+    },
+    {
+      "type": "kernel",
+      "key": "{#38;2;82;82;91}│{#} {#38;2;228;228;231}{#38;2;161;161;170} Kernel",
+      "format": "{release}"
+    },
+    {
+      "type": "wm",
+      "key": "{#38;2;82;82;91}│{#} {#38;2;228;228;231}{#38;2;161;161;170} WM    ",
+      "format": "{pretty-name} {version} ({protocol-name})"
+    },
+    {
+      "type": "shell",
+      "key": "{#38;2;82;82;91}│{#} {#38;2;228;228;231}{#38;2;161;161;170} Shell ",
+      "format": "{pretty-name} {version}"
+    },
+    {
+      "type": "terminal",
+      "key": "{#38;2;82;82;91}│{#} {#38;2;228;228;231}{#38;2;161;161;170} Term  ",
+      "format": "{pretty-name}"
+    },
+    {
+      "type": "custom",
+      "format": "{#38;2;82;82;91}├─ {#38;2;161;161;170}Hardware {#38;2;82;82;91}──────────────────────────────────────"
+    },
+    {
+      "type": "cpu",
+      "key": "{#38;2;82;82;91}│{#} {#38;2;228;228;231}{#38;2;161;161;170} CPU   ",
+      "format": "{name} ({cores-physical}c/{cores-logical}t)"
+    },
+    {
+      "type": "gpu",
+      "key": "{#38;2;82;82;91}│{#} {#38;2;228;228;231}󰢮{#38;2;161;161;170} GPU   ",
+      "format": "{name}"
+    },
+    {
+      "type": "memory",
+      "key": "{#38;2;82;82;91}│{#} {#38;2;228;228;231}{#38;2;161;161;170} Memory",
+      "format": "{used} / {total} ({percentage})"
+    },
+    {
+      "type": "disk",
+      "key": "{#38;2;82;82;91}│{#} {#38;2;228;228;231}󰋊{#38;2;161;161;170} Disk  ",
+      "folders": "/",
+      "format": "{size-used} / {size-total} ({size-percentage})"
+    },
+    {
+      "type": "uptime",
+      "key": "{#38;2;82;82;91}│{#} {#38;2;228;228;231}󰅐{#38;2;161;161;170} Uptime"
+    },
+    {
+      "type": "custom",
+      "format": "{#38;2;82;82;91}└─────────────────────────────────────────────────"
+    },
+    {
+      "type": "colors",
+      "paddingLeft": 2,
+      "symbol": "square"
+    }
+  ]
+}

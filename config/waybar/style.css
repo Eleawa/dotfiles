@@ -1,0 +1,132 @@
+@define-color background #08080c;
+@define-color foreground #cbd5e1;
+@define-color accent     #6ea8fe;
+@define-color muted      #64748b;
+
+* {
+  background-color: @background;
+  color: @foreground;
+
+  border: none;
+  border-radius: 0;
+  min-height: 0;
+  font-family: "JetBrainsMono Nerd Font";
+  font-size: 13px;
+}
+
+window#waybar {
+  border-bottom: 1px solid #151e30;
+}
+
+.modules-left {
+  margin-left: 9px;
+}
+
+.modules-right {
+  margin-right: 9px;
+}
+
+#workspaces button {
+  all: initial;
+  padding: 0 6.5px;
+  margin: 0 1.5px;
+  min-width: 10px;
+  color: @foreground;
+  font-family: "JetBrainsMono Nerd Font";
+  font-size: 13px;
+  transition: color 0.15s ease;
+}
+
+#workspaces button.empty,
+#workspaces button.empty label {
+  color: @muted;
+  opacity: 0.7;
+}
+
+#workspaces button.active,
+#workspaces button.active label {
+  color: @accent;
+  opacity: 1;
+}
+
+#workspaces button:hover,
+#workspaces button:hover label {
+  color: @accent;
+  opacity: 1;
+}
+
+#custom-menu,
+#cpu,
+#custom-gpu,
+#pulseaudio,
+#custom-power {
+  min-width: 13px;
+  margin: 0 8px;
+  transition: color 0.15s ease;
+}
+
+#custom-menu {
+  color: @accent;
+  margin-right: 11px;
+}
+
+#clock {
+  color: #e2e8f0;
+  font-weight: 500;
+  transition: color 0.15s ease;
+}
+
+#language {
+  margin-right: 15px;
+  font-size: 12px;
+  color: @accent;
+  opacity: 0.9;
+}
+
+#tray {
+  margin-right: 16px;
+}
+
+#bluetooth {
+  margin-right: 15px;
+  transition: color 0.15s ease;
+}
+
+#network {
+  margin-right: 13px;
+  transition: color 0.15s ease;
+}
+
+#custom-expand-icon {
+  margin-right: 16px;
+  color: @muted;
+}
+
+#clock:hover,
+#cpu:hover,
+#custom-gpu:hover,
+#pulseaudio:hover,
+#network:hover,
+#bluetooth:hover,
+#custom-expand-icon:hover {
+  color: @accent;
+}
+
+#custom-power:hover {
+  color: #f87171;
+}
+
+#custom-gpu.hot {
+  color: #f87171;
+}
+
+#pulseaudio.muted {
+  color: @muted;
+}
+
+tooltip {
+  padding: 4px 8px;
+  background-color: @background;
+  border: 1px solid rgba(110, 168, 254, 0.35);
+  border-radius: 8px;
+}

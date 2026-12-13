@@ -1,0 +1,26 @@
+# Mako — Omarchy × Catalina Moonlight Blue
+
+anchor=top-right
+group-by=app-name,summary,body
+default-timeout=5000
+width=380
+outer-margin=16
+padding=12,16
+border-size=2
+border-radius=0
+max-icon-size=32
+font=JetBrainsMono Nerd Font 11
+
+background-color=#1e1e1ef0
+text-color=#e4e4e7
+border-color=#e4e4e7
+progress-color=over #3a3a3a
+
+[urgency=low]
+border-color=#3a3a3a
+text-color=#a1a1aa
+
+[urgency=high]
+border-color=#f87171
+default-timeout=0
+layer=overlay
