@@ -302,7 +302,7 @@ ShellRoot {
                 anchors.centerIn: parent
                 text: bar.showFullDate
                     ? Qt.formatDateTime(clock.date, "dd MMM yyyy")
-                    : Qt.formatDateTime(clock.date, "dddd HH:mm")
+                    : Qt.formatDateTime(clock.date, "dddd h:mm AP")
                 color: (clockMouse.containsMouse || calendarPopup.isOpen) ? Theme.accent : Theme.fgBright
                 font.family: Theme.fontFamily
                 font.pixelSize: Theme.fontSize
