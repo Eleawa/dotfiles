@@ -2,5 +2,5 @@ window-padding-x = 10
 window-padding-y = 10
 font-size = 12
 title = Ghostty
-font-family = ComicMonoNF
+font-family = SeriousShanns Nerd Font
 theme = Vercel
