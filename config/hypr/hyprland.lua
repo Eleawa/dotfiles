@@ -207,7 +207,7 @@ hl.bind(mod .. " + E",         hl.dsp.exec_cmd(fileManager))
 hl.bind(mod .. " + B",         hl.dsp.exec_cmd(browser))
 hl.bind(mod .. " + SHIFT + M", hl.dsp.exec_cmd(sysMonitor))
 hl.bind(mod .. " + L",         hl.dsp.exec_cmd("hyprlock"))
-hl.bind(mod .. " + Escape",    hl.dsp.exec_cmd("~/.config/hypr/scripts/power-menu.sh"))
+hl.bind(mod .. " + Escape",    hl.dsp.exec_cmd("$HOME/.local/bin/qs ipc call power toggle"))
 
 -- Window actions
 hl.bind(mod .. " + C", hl.dsp.window.close())
@@ -258,9 +258,9 @@ hl.bind("SHIFT + Print", hl.dsp.exec_cmd('mkdir -p "$HOME/Pictures/Screenshots" 
 hl.bind(mod .. " + SHIFT + C", hl.dsp.exec_cmd("hyprpicker -a"))
 
 -- Audio, brightness, and media keys
-hl.bind("XF86AudioRaiseVolume",  hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"), { locked = true, repeating = true })
-hl.bind("XF86AudioLowerVolume",  hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"),      { locked = true, repeating = true })
-hl.bind("XF86AudioMute",         hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"),     { locked = true })
+hl.bind("XF86AudioRaiseVolume",  hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+ && $HOME/.local/bin/qs ipc call osd volume"), { locked = true, repeating = true })
+hl.bind("XF86AudioLowerVolume",  hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%- && $HOME/.local/bin/qs ipc call osd volume"),      { locked = true, repeating = true })
+hl.bind("XF86AudioMute",         hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle && $HOME/.local/bin/qs ipc call osd volume"),     { locked = true })
 hl.bind("XF86AudioMicMute",      hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"),   { locked = true })
 hl.bind("XF86MonBrightnessUp",   hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%+"),                  { locked = true, repeating = true })
 hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%-"),                  { locked = true, repeating = true })

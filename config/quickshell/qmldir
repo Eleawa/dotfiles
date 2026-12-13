@@ -1,2 +1,6 @@
 singleton Theme 1.0 Theme.qml
 Launcher 1.0 Launcher.qml
+PowerMenu 1.0 PowerMenu.qml
+VolumeOsd 1.0 VolumeOsd.qml
+CalendarPopup 1.0 CalendarPopup.qml
+StatsPopup 1.0 StatsPopup.qml

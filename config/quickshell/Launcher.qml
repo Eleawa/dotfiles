@@ -14,6 +14,7 @@ Scope {
     property bool isOpen: false
     property string query: ""
     property int selectedIndex: 0
+    signal opened()
 
     // Safe arithmetic evaluator for "=expr" mode
     function evalMath(expr) {
@@ -84,6 +85,7 @@ Scope {
         query = ""
         selectedIndex = 0
         isOpen = true
+        opened()
         focusTimer.restart()
     }
 

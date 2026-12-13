@@ -1,0 +1,78 @@
+# Starship — Minimal Monochrome Prompt (#1e1e1e / #161616 + off-white)
+
+"$schema" = 'https://starship.rs/config-schema.json'
+
+add_newline = false
+format = """
+$directory\
+$git_branch\
+$git_status\
+$python\
+$nodejs\
+$rust\
+$golang\
+$c\
+$cmd_duration\
+$line_break\
+$character"""
+
+[character]
+success_symbol = "[❯](bold #e4e4e7)"
+error_symbol   = "[❯](bold #f87171)"
+vimcmd_symbol  = "[❮](bold #a1a1aa)"
+
+[directory]
+style = "bold #f4f4f5"
+truncation_length = 3
+truncation_symbol = "…/"
+read_only = " 󰌾"
+read_only_style = "#737373"
+
+[git_branch]
+symbol = " "
+style = "#a1a1aa"
+format = "[$symbol$branch]($style) "
+
+[git_status]
+style = "#737373"
+format = "([$all_status$ahead_behind]($style) )"
+conflicted = "!"
+ahead      = "⇡${count}"
+behind     = "⇣${count}"
+diverged   = "⇕"
+untracked  = "?"
+stashed    = "*"
+modified   = "~"
+staged     = "+"
+renamed    = "»"
+deleted    = "✘"
+
+[cmd_duration]
+min_time = 2000
+style = "#737373"
+format = "[$duration]($style) "
+
+[python]
+symbol = " "
+style = "#737373"
+format = "[$symbol$version(\\($virtualenv\\))]($style) "
+
+[nodejs]
+symbol = " "
+style = "#737373"
+format = "[$symbol$version]($style) "
+
+[rust]
+symbol = " "
+style = "#737373"
+format = "[$symbol$version]($style) "
+
+[golang]
+symbol = " "
+style = "#737373"
+format = "[$symbol$version]($style) "
+
+[c]
+symbol = " "
+style = "#737373"
+format = "[$symbol$version]($style) "

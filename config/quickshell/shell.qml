@@ -12,8 +12,30 @@ import QtQuick.Layouts
 ShellRoot {
     id: root
 
-    // App launcher overlay (`qs ipc call launcher toggle`)
-    Launcher {}
+    // Overlays & popouts (mutually exclusive so only one modal opens at a time)
+    Launcher {
+        id: launcher
+        onOpened: { powerMenu.close(); calendarPopup.close(); statsPopup.close() }
+    }
+
+    PowerMenu {
+        id: powerMenu
+        onOpened: { launcher.close(); calendarPopup.close(); statsPopup.close() }
+    }
+
+    CalendarPopup {
+        id: calendarPopup
+        onOpened: { launcher.close(); powerMenu.close(); statsPopup.close() }
+    }
+
+    StatsPopup {
+        id: statsPopup
+        onOpened: { launcher.close(); powerMenu.close(); calendarPopup.close() }
+    }
+
+    VolumeOsd {
+        id: volumeOsd
+    }
 
     // Live system clock (updates every minute, zero shell polling)
     SystemClock {
@@ -199,13 +221,13 @@ ShellRoot {
                 }
             }
 
-            // ── CENTER: Clock (click to toggle date) ────────────────────────
+            // ── CENTER: Clock (left-click: calendar popout, right-click: date format)
             Text {
                 anchors.centerIn: parent
                 text: bar.showFullDate
                     ? Qt.formatDateTime(clock.date, "dd MMM yyyy")
                     : Qt.formatDateTime(clock.date, "dddd HH:mm")
-                color: clockMouse.containsMouse ? Theme.accent : Theme.fgBright
+                color: (clockMouse.containsMouse || calendarPopup.isOpen) ? Theme.accent : Theme.fgBright
                 font.family: Theme.fontFamily
                 font.pixelSize: Theme.fontSize
                 font.weight: Font.Medium
@@ -217,8 +239,15 @@ ShellRoot {
                     anchors.fill: parent
                     anchors.margins: -6
                     hoverEnabled: true
+                    acceptedButtons: Qt.LeftButton | Qt.RightButton
                     cursorShape: Qt.PointingHandCursor
-                    onClicked: bar.showFullDate = !bar.showFullDate
+                    onClicked: (mouse) => {
+                        if (mouse.button === Qt.RightButton) {
+                            bar.showFullDate = !bar.showFullDate
+                        } else {
+                            calendarPopup.toggle()
+                        }
+                    }
                 }
             }
 
@@ -341,15 +370,18 @@ ShellRoot {
 
                     Timer {
                         id: volRefreshDelay
-                        interval: 120
-                        onTriggered: root.refreshVolume()
+                        interval: 90
+                        onTriggered: {
+                            root.refreshVolume()
+                            volumeOsd.pollAndShow()
+                        }
                     }
                 }
 
-                // System Monitor (click: floating btop)
+                // System Monitor (left-click: live stats popout, right-click: btop)
                 Text {
                     text: "󰍛"
-                    color: sysMouse.containsMouse ? Theme.accent : Theme.fg
+                    color: (sysMouse.containsMouse || statsPopup.isOpen) ? Theme.accent : Theme.fg
                     font.family: Theme.fontFamily
                     font.pixelSize: Theme.fontSize
 
@@ -360,15 +392,22 @@ ShellRoot {
                         anchors.fill: parent
                         anchors.margins: -6
                         hoverEnabled: true
+                        acceptedButtons: Qt.LeftButton | Qt.RightButton
                         cursorShape: Qt.PointingHandCursor
-                        onClicked: Quickshell.execDetached(["ghostty", "--class=com.hypr.btop", "-e", "btop"])
+                        onClicked: (mouse) => {
+                            if (mouse.button === Qt.RightButton) {
+                                statsPopup.openBtop()
+                            } else {
+                                statsPopup.toggle()
+                            }
+                        }
                     }
                 }
 
-                // Power Menu (safe hyprlauncher menu)
+                // Power Menu (native Quickshell overlay)
                 Text {
                     text: "⏻"
-                    color: pwrMouse.containsMouse ? Theme.danger : Theme.fg
+                    color: (pwrMouse.containsMouse || powerMenu.isOpen) ? Theme.danger : Theme.fg
                     font.family: Theme.fontFamily
                     font.pixelSize: Theme.fontSize
 
@@ -380,7 +419,7 @@ ShellRoot {
                         anchors.margins: -6
                         hoverEnabled: true
                         cursorShape: Qt.PointingHandCursor
-                        onClicked: Quickshell.execDetached(["sh", "-c", "$HOME/.config/hypr/scripts/power-menu.sh"])
+                        onClicked: powerMenu.toggle()
                     }
                 }
             }
