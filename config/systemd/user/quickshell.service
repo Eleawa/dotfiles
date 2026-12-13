@@ -7,7 +7,7 @@ ConditionEnvironment=XDG_CURRENT_DESKTOP=Hyprland
 [Service]
 Type=simple
 Environment=QS_NO_RELOAD_POPUP=1
-Environment=QS_ICON_THEME=Yaru-dark
+Environment=QS_ICON_THEME=Papirus-Dark
 ExecStart=%h/.local/bin/quickshell
 Restart=on-failure
 RestartSec=2

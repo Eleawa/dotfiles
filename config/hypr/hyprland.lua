@@ -54,7 +54,8 @@ hl.env("GDK_BACKEND", "wayland,x11,*")
 hl.env("SDL_VIDEODRIVER", "wayland")
 
 -- Cursors
-hl.env("XCURSOR_THEME", "Adwaita")
+hl.env("XCURSOR_THEME", "Bibata-Modern-Classic")
+hl.env("HYPRCURSOR_THEME", "Bibata-Modern-Classic")
 hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
 
@@ -68,6 +69,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("systemctl --user start hyprpaper hypridle quickshell")
     hl.exec_cmd("pgrep -x mako >/dev/null || mako")
     hl.exec_cmd("pgrep -x nm-applet >/dev/null || nm-applet --indicator")
+    hl.exec_cmd('pgrep -f "[w]l-paste.*clip-store.sh" >/dev/null || wl-paste --type text --watch "$HOME/.config/quickshell/scripts/clip-store.sh"')
 end)
 
 
@@ -206,6 +208,8 @@ hl.bind(mod .. " + R",         hl.dsp.exec_cmd(menu))
 hl.bind(mod .. " + E",         hl.dsp.exec_cmd(fileManager))
 hl.bind(mod .. " + B",         hl.dsp.exec_cmd(browser))
 hl.bind(mod .. " + SHIFT + M", hl.dsp.exec_cmd(sysMonitor))
+hl.bind(mod .. " + SHIFT + V", hl.dsp.exec_cmd("$HOME/.local/bin/qs ipc call clipboard toggle"))
+hl.bind(mod .. " + N",         hl.dsp.exec_cmd("$HOME/.local/bin/qs ipc call nightlight toggle"))
 hl.bind(mod .. " + L",         hl.dsp.exec_cmd("hyprlock"))
 hl.bind(mod .. " + Escape",    hl.dsp.exec_cmd("$HOME/.local/bin/qs ipc call power toggle"))
 

@@ -13,28 +13,83 @@ ShellRoot {
     id: root
 
     // Overlays & popouts (mutually exclusive so only one modal opens at a time)
+    function closeAllPopups(except) {
+        if (except !== launcher)       launcher.close()
+        if (except !== powerMenu)      powerMenu.close()
+        if (except !== calendarPopup)  calendarPopup.close()
+        if (except !== statsPopup)     statsPopup.close()
+        if (except !== audioPopup)     audioPopup.close()
+        if (except !== clipboardPopup) clipboardPopup.close()
+    }
+
     Launcher {
         id: launcher
-        onOpened: { powerMenu.close(); calendarPopup.close(); statsPopup.close() }
+        onOpened: root.closeAllPopups(launcher)
     }
 
     PowerMenu {
         id: powerMenu
-        onOpened: { launcher.close(); calendarPopup.close(); statsPopup.close() }
+        onOpened: root.closeAllPopups(powerMenu)
     }
 
     CalendarPopup {
         id: calendarPopup
-        onOpened: { launcher.close(); powerMenu.close(); statsPopup.close() }
+        onOpened: root.closeAllPopups(calendarPopup)
     }
 
     StatsPopup {
         id: statsPopup
-        onOpened: { launcher.close(); powerMenu.close(); calendarPopup.close() }
+        onOpened: root.closeAllPopups(statsPopup)
+    }
+
+    AudioPopup {
+        id: audioPopup
+        onOpened: root.closeAllPopups(audioPopup)
+        onVolumeChangedExternally: root.refreshVolume()
+    }
+
+    ClipboardPopup {
+        id: clipboardPopup
+        onOpened: root.closeAllPopups(clipboardPopup)
     }
 
     VolumeOsd {
         id: volumeOsd
+    }
+
+    // Night Light state (hyprsunset)
+    property bool nightLightOn: false
+
+    function refreshNightLight() {
+        nlStatusProc.running = false
+        nlStatusProc.running = true
+    }
+
+    function toggleNightLight() {
+        nlToggleProc.running = false
+        nlToggleProc.running = true
+    }
+
+    Process {
+        id: nlStatusProc
+        command: ["sh", "-c", "$HOME/.config/quickshell/scripts/nightlight.sh status"]
+        running: true
+        stdout: StdioCollector {
+            onStreamFinished: root.nightLightOn = (text.trim() === "on")
+        }
+    }
+
+    Process {
+        id: nlToggleProc
+        command: ["sh", "-c", "$HOME/.config/quickshell/scripts/nightlight.sh toggle"]
+        stdout: StdioCollector {
+            onStreamFinished: root.nightLightOn = (text.trim() === "on")
+        }
+    }
+
+    IpcHandler {
+        target: "nightlight"
+        function toggle(): void { root.toggleNightLight() }
     }
 
     // Live system clock (updates every minute, zero shell polling)
@@ -313,6 +368,27 @@ ShellRoot {
                     visible: SystemTray.items.values.length > 0
                 }
 
+                // Night Light toggle (hyprsunset — click or Super+N)
+                Text {
+                    text: ""
+                    color: root.nightLightOn
+                        ? "#fbbf24"
+                        : (nlMouse.containsMouse ? Theme.fgBright : Theme.muted)
+                    font.family: Theme.fontFamily
+                    font.pixelSize: Theme.fontSize
+
+                    Behavior on color { ColorAnimation { duration: 120 } }
+
+                    MouseArea {
+                        id: nlMouse
+                        anchors.fill: parent
+                        anchors.margins: -6
+                        hoverEnabled: true
+                        cursorShape: Qt.PointingHandCursor
+                        onClicked: root.toggleNightLight()
+                    }
+                }
+
                 // Keyboard layout indicator (US / AR — click to switch, Alt+Shift synced live)
                 Text {
                     text: root.kbLayout
@@ -333,12 +409,12 @@ ShellRoot {
                     }
                 }
 
-                // Volume (click: pavucontrol, right-click: mute, scroll: +/-5%)
+                // Volume (left-click: Audio & Media popout, right-click: mute, scroll: +/-5%)
                 Text {
                     text: root.volumeMuted
                         ? ""
                         : (root.volumePercent === 0 ? "" : (root.volumePercent < 50 ? "" : ""))
-                    color: volMouse.containsMouse
+                    color: (volMouse.containsMouse || audioPopup.isOpen)
                         ? Theme.accent
                         : (root.volumeMuted ? Theme.muted : Theme.fg)
                     font.family: Theme.fontFamily
@@ -358,7 +434,7 @@ ShellRoot {
                                 Quickshell.execDetached(["wpctl", "set-mute", "@DEFAULT_AUDIO_SINK@", "toggle"])
                                 volRefreshDelay.restart()
                             } else {
-                                Quickshell.execDetached(["pavucontrol"])
+                                audioPopup.toggle()
                             }
                         }
                         onWheel: (wheel) => {

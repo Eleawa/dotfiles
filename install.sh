@@ -55,7 +55,7 @@ done
 
 echo "==> Reloading user systemd services..."
 systemctl --user daemon-reload 2>/dev/null || true
-systemctl --user mask waybar.service 2>/dev/null || true
+systemctl --user mask waybar.service hyprsunset.service 2>/dev/null || true
 systemctl --user enable quickshell.service 2>/dev/null || true
 
 echo
