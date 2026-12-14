@@ -3,6 +3,8 @@ Description=Quickshell Wayland Bar
 PartOf=graphical-session.target
 After=graphical-session.target
 ConditionEnvironment=XDG_CURRENT_DESKTOP=Hyprland
+StartLimitIntervalSec=60
+StartLimitBurst=5
 
 [Service]
 Type=simple
@@ -13,7 +15,7 @@ Environment=XCURSOR_SIZE=20
 Environment=HYPRCURSOR_THEME=Bibata-Modern-Classic
 Environment=HYPRCURSOR_SIZE=20
 ExecStart=%h/.local/bin/quickshell
-Restart=on-failure
+Restart=always
 RestartSec=2
 
 [Install]

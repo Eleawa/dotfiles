@@ -1,4 +1,5 @@
 singleton Theme 1.0 Theme.qml
+singleton Launch 1.0 Launch.qml
 Launcher 1.0 Launcher.qml
 PowerMenu 1.0 PowerMenu.qml
 VolumeOsd 1.0 VolumeOsd.qml

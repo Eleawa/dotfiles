@@ -472,7 +472,7 @@ Scope {
                         cursorShape: Qt.PointingHandCursor
                         onClicked: {
                             audioScope.close()
-                            Quickshell.execDetached(["pavucontrol"])
+                            Launch.run(["pavucontrol"], { description: "PulseAudio Volume Control" })
                         }
                     }
                 }

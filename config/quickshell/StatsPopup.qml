@@ -52,7 +52,7 @@ Scope {
 
     function openBtop() {
         close()
-        Quickshell.execDetached(["ghostty", "--class=com.hypr.btop", "-e", "btop"])
+        Launch.run(["ghostty", "--class=com.hypr.btop", "-e", "btop"], { description: "btop" })
     }
 
     Process {

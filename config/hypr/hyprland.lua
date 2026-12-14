@@ -65,8 +65,7 @@ hl.env("HYPRCURSOR_SIZE", "20")
 -------------------
 
 hl.on("hyprland.start", function()
-    hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP && systemctl --user start hyprpolkitagent")
-    hl.exec_cmd("systemctl --user start hyprpaper hypridle quickshell")
+    hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE XDG_SESSION_DESKTOP HYPRLAND_INSTANCE_SIGNATURE ELECTRON_OZONE_PLATFORM_HINT QT_QPA_PLATFORM QT_WAYLAND_DISABLE_WINDOWDECORATION GDK_BACKEND SDL_VIDEODRIVER LIBVA_DRIVER_NAME __GLX_VENDOR_LIBRARY_NAME NVD_BACKEND XCURSOR_THEME HYPRCURSOR_THEME XCURSOR_SIZE HYPRCURSOR_SIZE && systemctl --user start hyprpolkitagent hyprpaper hypridle quickshell")
     hl.exec_cmd("pgrep -x mako >/dev/null || mako")
     hl.exec_cmd("pgrep -x nm-applet >/dev/null || nm-applet --indicator")
     hl.exec_cmd('pgrep -f "[w]l-paste.*clip-store.sh" >/dev/null || wl-paste --type text --watch "$HOME/.config/quickshell/scripts/clip-store.sh"')

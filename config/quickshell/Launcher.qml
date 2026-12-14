@@ -103,8 +103,16 @@ Scope {
     function launchApp(app) {
         if (!app) return
         close()
+        const opts = {
+            workingDirectory: app.workingDirectory || "",
+            description: app.name || app.id || ""
+        }
         if (app.runInTerminal && app.command && app.command.length > 0) {
-            Quickshell.execDetached(["ghostty", "-e"].concat(app.command))
+            const cmd = ["ghostty", "-e"]
+            for (let i = 0; i < app.command.length; i++) cmd.push(String(app.command[i]))
+            Launch.run(cmd, opts)
+        } else if (app.command && app.command.length > 0) {
+            Launch.run(app.command, opts)
         } else {
             app.execute()
         }
@@ -123,7 +131,7 @@ Scope {
             const cmd = query.slice(1).trim()
             if (cmd !== "") {
                 close()
-                Quickshell.execDetached(["sh", "-c", cmd])
+                Launch.run(["sh", "-c", cmd], { description: "Run: " + cmd })
             }
             return
         }

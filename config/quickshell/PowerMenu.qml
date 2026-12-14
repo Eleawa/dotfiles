@@ -42,7 +42,7 @@ Scope {
         const item = actions[index]
         if (!item) return
         close()
-        Quickshell.execDetached(item.cmd)
+        Launch.run(item.cmd, { description: item.label })
     }
 
     IpcHandler {
